@@ -2,7 +2,10 @@
 
 **Private Pod smoke test passed on 2026-11-20:** A40, host CUDA 13.2,
 Qwen/Qwen3-8B, SSH authentication and forwarding, authenticated chat, and auto
-tool-call response. No public RunPod template or Hub listing has been published.
+tool-call response. The RunPod template `vLLM-SSH-FreeCraftLog` (`wpnp3v0v5n`) is
+registered from `template.json`: [deploy](https://console.runpod.io/deploy?template=wpnp3v0v5n).
+Its console README is [runpod-readme.md](runpod-readme.md). The image on GHCR can be
+pulled without authentication. No Hub listing has been published.
 Other models, OpenCode file creation with this image, and cache reuse after a
 stop/start remain unverified.
 
@@ -111,9 +114,10 @@ environment variables that a startup script can use to grow a disk.
 
 The completed private smoke test used an explicitly provisioned 50 GB Volume Disk.
 The new container-only default has not yet been tested on a GPU. Storage selection
-does not change the entrypoint or require rebuilding the image. Already registered
-RunPod templates do not automatically inherit this file's updated default; check
-the deployment form before creating a Pod.
+does not change the entrypoint or require rebuilding the image. Template
+`wpnp3v0v5n` is registered with Volume Disk 0 GB. The earlier private test template
+still has 50 GB; registered templates do not inherit later edits to this file, so
+check the deployment form before creating a Pod.
 
 | Storage | Purpose in this template | Persistence |
 | --- | --- | --- |
